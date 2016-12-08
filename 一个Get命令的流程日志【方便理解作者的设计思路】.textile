@@ -1,0 +1,514 @@
+[INFO ] main.cpp:107 {void {anonymous}::run(const {anonymous}::Configuration&)} - Readonly proxy, use slaves for reading if possible
+[INFO ] main.cpp:117 {void {anonymous}::run(const {anonymous}::Configuration&)} - Proxy won't require full slots coverage.
+[DEBUG] acceptor.cpp:18 {cerb::Acceptor::Acceptor(cerb::Proxy*, int)} - Create Acceptor(6@0x2b0d8e7750f8)
+[DEBUG] proxy.cpp:400 {void cerb::Proxy::poll_add_ro(cerb::Connection*)} - add ro/RDhup event for 6
+[INFO ] acceptor.cpp:28 {void cerb::Acceptor::turn_on_accepting()} - Start accepting - Acceptor(6@0x2b0d8e7750f8)
+[DEBUG] acceptor.cpp:18 {cerb::Acceptor::Acceptor(cerb::Proxy*, int)} - Create Acceptor(8@0x2b0d8e7960f8)
+[DEBUG] proxy.cpp:400 {void cerb::Proxy::poll_add_ro(cerb::Connection*)} - add ro/RDhup event for 8
+[INFO ] acceptor.cpp:28 {void cerb::Acceptor::turn_on_accepting()} - Start accepting - Acceptor(8@0x2b0d8e7960f8)
+[INFO ] main.cpp:150 {void {anonymous}::run(const {anonymous}::Configuration&)} - Started; listen to port 8810 thread=2
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Acceptor(8@0x2b0d8e7960f8)
+[DEBUG] proxy.cpp:368 {void cerb::Proxy::new_client(int)} - ACCEPT CLIENT cfd=9
+[DEBUG] proxy.cpp:400 {void cerb::Proxy::poll_add_ro(cerb::Connection*)} - add ro/RDhup event for 9
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 0
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=0
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=1
+	_fd_closed=0
+[DEBUG] proxy.cpp:338 {void cerb::Proxy::handle_events(poll::pevent*, int)} - _slot_updaters empty,and _retrying_commands non-empy or _slot_map expired. Should update slot_map
+[DEBUG] proxy.cpp:216 {void cerb::Proxy::_retrieve_slot_map()} - _slot_updaters push_back SlotsMapUpdater@10.121.76.135:17104
+[DEBUG] proxy.cpp:24 {cerb::SlotsMapUpdater::SlotsMapUpdater(util::Address, cerb::Proxy*)} - Create SlotsMapUpdater(10@0x2b0d90000dd0)[10.121.76.135:17104]
+[DEBUG] fctl.h:60 {void fctl::connect_fd(const string&, int, int)} - errno=EINPROGRESS
+[DEBUG] proxy.cpp:409 {void cerb::Proxy::poll_add_rw(cerb::Connection*)} - add rw/RDhup event for 10
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 0
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Client(9@0x2b0d90000a50)
+[DEBUG] client.cpp:39 {virtual void cerb::Client::on_events(int)} - cfd 9 readable
+[DEBUG] client.cpp:135 {void cerb::Client::_read_request()} - Read from Client(9@0x2b0d90000a50) current buffer size: 24 read returns 24
+[DEBUG] client.cpp:140 {void cerb::Client::_read_request()} - *2
+$3
+GET
+$5
+cs-k1
+
+[TRACE] message.hpp:172 {cerb::msg::MessageSplitterBase<Iterator, FinalType>::MessageSplitterBase(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter]} - MessageSplitterBase<Iterator,FinalType> ctor. push begin to _split_points
+[TRACE] slot_calc.cpp:48 {cerb::KeySlotCalc::KeySlotCalc()} - ctor
+[TRACE] command.cpp:1032 {{anonymous}::ClientCommandSplitter::ClientCommandSplitter({anonymous}::ClientCommandSplitter::Iterator, util::sref<cerb::Client>)} - ClientCommandSplitter ctor. assign _on_str,client
+[TRACE] message.hpp:121 {Iterator cerb::msg::parse(Iterator, Iterator, Consumer&) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; Consumer = {anonymous}::ClientCommandSplitter]} - array element size=2
+[TRACE] message.hpp:216 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_arr(cerb::rint, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter; cerb::rint = long int]} - next pointing to $,size=2
+[TRACE] message.hpp:221 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_arr(cerb::rint, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter; cerb::rint = long int]} - ClientCommandSplitter's _stack<rint>:nested_array_element_count push size 2
+[TRACE] message.hpp:113 {Iterator cerb::msg::parse(Iterator, Iterator, Consumer&) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; Consumer = {anonymous}::ClientCommandSplitter]} - bulk string size=3,r.second first letter is G
+[TRACE] message.hpp:206 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter; cerb::rint = long int]} - begin pointing to G,size=3
+[TRACE] message.hpp:208 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter; cerb::rint = long int]} - next pointing to $
+[TRACE] command.cpp:1020 {void {anonymous}::ClientCommandSplitter::on_string({anonymous}::ClientCommandSplitter::Iterator, {anonymous}::ClientCommandSplitter::Iterator)} - handling string type,from G to 
+[TRACE] command.cpp:993 {static void {anonymous}::ClientCommandSplitter::on_command_head({anonymous}::ClientCommandSplitter&, {anonymous}::ClientCommandSplitter::Iterator, {anonymous}::ClientCommandSplitter::Iterator)} - select_command_parser...
+[TRACE] command.cpp:1064 {void {anonymous}::ClientCommandSplitter::select_command_parser({anonymous}::ClientCommandSplitter::Iterator, {anonymous}::ClientCommandSplitter::Iterator)} - cmd is GET
+[TRACE] command.cpp:1055 {bool {anonymous}::ClientCommandSplitter::handle_standard_key_command(const string&)} - modify _on_str to ClientCommandSplitter::on_command_key
+[TRACE] command.cpp:1066 {void {anonymous}::ClientCommandSplitter::select_command_parser({anonymous}::ClientCommandSplitter::Iterator, {anonymous}::ClientCommandSplitter::Iterator)} - found command GET,return
+[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter]} - _nested_array_element_count is 1,next pointing $
+[TRACE] message.hpp:127 {Iterator cerb::msg::parse(Iterator, Iterator, Consumer&) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; Consumer = {anonymous}::ClientCommandSplitter]} - i=0,return from parse, buffer_begin pointing to $
+[TRACE] message.hpp:113 {Iterator cerb::msg::parse(Iterator, Iterator, Consumer&) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; Consumer = {anonymous}::ClientCommandSplitter]} - bulk string size=5,r.second first letter is c
+[TRACE] message.hpp:206 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter; cerb::rint = long int]} - begin pointing to c,size=5
+[TRACE] message.hpp:208 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter; cerb::rint = long int]} - next pointing to 
+[TRACE] command.cpp:1020 {void {anonymous}::ClientCommandSplitter::on_string({anonymous}::ClientCommandSplitter::Iterator, {anonymous}::ClientCommandSplitter::Iterator)} - handling string type,from c to 
+[TRACE] command.cpp:1001 {static void {anonymous}::ClientCommandSplitter::on_command_key({anonymous}::ClientCommandSplitter&, {anonymous}::ClientCommandSplitter::Iterator, {anonymous}::ClientCommandSplitter::Iterator)} - modify _on_str from on_command_key to on_string_nop, calling slot_calc.next_byte
+[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter]} - _nested_array_element_count is 1,next pointing 
+[TRACE] message.hpp:158 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter]} - poping _nested_array_element_count
+[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter]} - _nested_array_element_count is 0,next pointing 
+[TRACE] message.hpp:151 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ClientCommandSplitter]} - _nested_array_element_count.size = 0
+[TRACE] command.cpp:1083 {void {anonymous}::ClientCommandSplitter::on_split_point({anonymous}::ClientCommandSplitter::Iterator)} -  modify _on_str to on_command_head
+[TRACE] command.cpp:1090 {void {anonymous}::ClientCommandSplitter::on_split_point({anonymous}::ClientCommandSplitter::Iterator)} - special_parser null,new SingleCommandGroup
+[DEBUG] command.cpp:49 {{anonymous}::OneSlotCommand::OneSlotCommand(cerb::Buffer, util::sref<cerb::CommandGroup>, cerb::slot)} - Keyslot = 7058
+[TRACE] client.cpp:220 {void cerb::Client::push_command(util::sptr<cerb::CommandGroup>)} - _parsed_groups size=1
+[TRACE] command.cpp:1098 {void {anonymous}::ClientCommandSplitter::on_split_point({anonymous}::ClientCommandSplitter::Iterator)} - reset last_command_begin,slot_calc,last_command_is_bad
+[TRACE] command.cpp:1100 {void {anonymous}::ClientCommandSplitter::on_split_point({anonymous}::ClientCommandSplitter::Iterator)} - last_command_begin pointing to 
+[TRACE] message.hpp:127 {Iterator cerb::msg::parse(Iterator, Iterator, Consumer&) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; Consumer = {anonymous}::ClientCommandSplitter]} - i=1,return from parse, buffer_begin pointing to 
+[TRACE] command.cpp:1044 {{anonymous}::ClientCommandSplitter::ClientCommandSplitter({anonymous}::ClientCommandSplitter&&)} - ClientCommandSplitter move ctor
+[TRACE] command.cpp:1144 {void cerb::split_client_command(cerb::Buffer&, util::sref<cerb::Client>)} - <split_client_command> ClientCommandSplitter finished, clear buffer
+[TRACE] client.cpp:145 {void cerb::Client::_read_request()} - return from split_client_command,buffer cleared 
+[TRACE] client.cpp:147 {void cerb::Client::_read_request()} - _awaiting_groups empty, so call _process
+[DEBUG] client.cpp:165 {void cerb::Client::_process()} - Client(9@0x2b0d90000a50) Process 1 over 1 commands
+[TRACE] client.cpp:178 {void cerb::Client::_process()} - need to wait remote. increment _awaiting_count=1
+[TRACE] command.cpp:201 {virtual void {anonymous}::SingleCommandGroup::select_remote(cerb::Proxy*)} - command type:util::sptr<cerb::DataCommand>
+[TRACE] command.cpp:54 {virtual cerb::Server* {anonymous}::OneSlotCommand::select_server(cerb::Proxy*)} - OneSlotCommand select_server...
+[DEBUG] command.cpp:31 {cerb::Server* {anonymous}::select_server_for(cerb::Proxy*, cerb::DataCommand*, cerb::slot)} - Cluster slot not covered 7058
+[DEBUG] proxy.cpp:272 {void cerb::Proxy::retry_move_ask_command_later(util::sref<cerb::DataCommand>)} - Retry later: *2
+$3
+GET
+$5
+cs-k1
+ for Client(9@0x2b0d90000a50),push_back _retrying_commands
+[TRACE] client.cpp:181 {void cerb::Client::_process()} - push _parsed_groups to _awaiting_groups
+[TRACE] client.cpp:185 {void cerb::Client::_process()} - clear _parsed_groups
+[TRACE] client.cpp:193 {void cerb::Client::_process()} - peers size 0
+[DEBUG] client.cpp:201 {void cerb::Client::_process()} - Processed, rest buffer 0
+[TRACE] client.cpp:50 {virtual void cerb::Client::on_events(int)} - _output_buffer_set empty, set Client(9@0x2b0d90000a50) || false
+[TRACE] proxy.hpp:120 {void cerb::Proxy::set_conn_poll_ro(cerb::Connection*)} - original is 0. modify _conn_poll_type for key Client(9@0x2b0d90000a50)
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 1
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 9
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] client.cpp:68 {virtual void cerb::Client::after_events(std::set<cerb::Connection*>&)} - Client after_events:delete itself if closed
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=1
+	_finished_slot_updaters size=0
+	_retrying_commands size=1
+	_inactive_long_connections size=0
+	_slot_map_expired=1
+	_fd_closed=0
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process SlotsMapUpdater(10@0x2b0d90000dd0)[10.121.76.135:17104]
+[DEBUG] proxy.cpp:87 {virtual void cerb::SlotsMapUpdater::on_events(int)} - write event
+[TRACE] slot_map.cpp:144 {void cerb::write_slot_map_cmd_to(int)} - flush CLUSTER_NODES_CMD to 10
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 10
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 0
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=1
+	_finished_slot_updaters size=0
+	_retrying_commands size=1
+	_inactive_long_connections size=0
+	_slot_map_expired=1
+	_fd_closed=0
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process SlotsMapUpdater(10@0x2b0d90000dd0)[10.121.76.135:17104]
+[DEBUG] proxy.cpp:91 {virtual void cerb::SlotsMapUpdater::on_events(int)} - read event
+[TRACE] proxy.cpp:44 {void cerb::SlotsMapUpdater::_recv_rsp()} - recv from server:$1554
+4b0c12eb34eba9249bd21505c754819205b7b3dd 10.121.76.139:17104 master - 0 1481193188118 28 connected 5462-10922
+7809274ea0ba83702be2d38b70817e40f9706d06 10.221.83.152:17104 slave 4b0c12eb34eba9249bd21505c754819205b7b3dd 0 1481193191122 30 connected
+93b997ab69eeaefad8eb78bfc244e09b34e1c1ff 10.121.76.137:17104 slave 4b0c12eb34eba9249bd21505c754819205b7b3dd 0 1481193187117 28 connected
+fa6ba3f80845cabeab3e223bb8d68dcd0db1cff9 10.153.76.210:17104 slave a6733f1bc2cf57854fd15f5545b0a091a2094b64 0 1481193189137 27 connected
+2ae1d1f3c833300d2bc4264a6f4529fc77aa5a7d 10.153.108.165:17104 slave 46ee40711372419e959995c8d2f13fbde856bdd1 0 1481193191340 31 connected
+a6733f1bc2cf57854fd15f5545b0a091a2094b64 10.121.76.67:17104 master - 0 1481193186116 27 connected 10923-16383
+bdd881fd16ade6106f6c81fa01f21891c12394df 10.153.76.211:17104 slave 4b0c12eb34eba9249bd21505c754819205b7b3dd 0 1481193188736 32 connected
+46ee40711372419e959995c8d2f13fbde856bdd1 10.121.76.136:17104 master - 0 1481193189119 25 connected 0-5461
+43ec8f56a3e7c993bda437ded113772a12e00ed2 10.221.83.151:17104 slave 46ee40711372419e959995c8d2f13fbde856bdd1 0 1481193185112 29 connected
+9ca16e29146d1fd5fe20f2e9461e09f8bbf81bc4 10.121.76.138:17104 slave 46ee40711372419e959995c8d2f13fbde856bdd1 0 1481193190621 25 connected
+78aed3690e235e402e8fc6b797912f7e7bf51853 10.221.83.150:17104 slave a6733f1bc2cf57854fd15f5545b0a091a2094b64 0 1481193190121 27 connected
+146b628840ece2f36dbdcb0055400f779d267607 10.121.76.135:17104 myself,slave a6733f1bc2cf57854fd15f5545b0a091a2094b64 0 0 0 connected
+
+
+[TRACE] proxy.cpp:45 {void cerb::SlotsMapUpdater::_recv_rsp()} - rsp size:1563
+[TRACE] message.hpp:172 {cerb::msg::MessageSplitterBase<Iterator, FinalType>::MessageSplitterBase(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - MessageSplitterBase<Iterator,FinalType> ctor. push begin to _split_points
+[TRACE] response.cpp:108 {{anonymous}::ServerResponseSplitter::ServerResponseSplitter({anonymous}::ServerResponseSplitter::Iterator)} - ServerResponseSplitter ctor
+[TRACE] message.hpp:113 {Iterator cerb::msg::parse(Iterator, Iterator, Consumer&) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; Consumer = {anonymous}::ServerResponseSplitter]} - bulk string size=1554,r.second first letter is 4
+[TRACE] message.hpp:206 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter; cerb::rint = long int]} - begin pointing to 4,size=1554
+[TRACE] message.hpp:208 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter; cerb::rint = long int]} - next pointing to y
+[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count is 0,next pointing y
+[TRACE] message.hpp:151 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count.size = 0
+[TRACE] response.cpp:113 {void {anonymous}::ServerResponseSplitter::on_split_point({anonymous}::ServerResponseSplitter::Iterator)} - next pointing to y,_last_error cleared
+[TRACE] response.cpp:83 {void {anonymous}::ServerResponseSplitter::_push_normal_rsp({anonymous}::ServerResponseSplitter::Iterator, {anonymous}::ServerResponseSplitter::Iterator)} - create NormalResponse
+[TRACE] response.cpp:131 {std::vector<util::sptr<cerb::Response> > cerb::split_server_response(cerb::Buffer&)} - finished,clear buffer
+[DEBUG] proxy.cpp:55 {void cerb::SlotsMapUpdater::_recv_rsp()} - Updated from SlotsMapUpdater(10@0x2b0d90000dd0)[10.121.76.135:17104]
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.121.76.139:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=1
+[TRACE] proxy.cpp:69 {void cerb::SlotsMapUpdater::_recv_rsp()} - 		slot=5462
+[TRACE] proxy.cpp:69 {void cerb::SlotsMapUpdater::_recv_rsp()} - 		slot=10922
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.221.83.152:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.121.76.137:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.153.76.210:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.153.108.165:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.121.76.67:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=1
+[TRACE] proxy.cpp:69 {void cerb::SlotsMapUpdater::_recv_rsp()} - 		slot=10923
+[TRACE] proxy.cpp:69 {void cerb::SlotsMapUpdater::_recv_rsp()} - 		slot=16383
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.153.76.211:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.121.76.136:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=1
+[TRACE] proxy.cpp:69 {void cerb::SlotsMapUpdater::_recv_rsp()} - 		slot=0
+[TRACE] proxy.cpp:69 {void cerb::SlotsMapUpdater::_recv_rsp()} - 		slot=5461
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.221.83.151:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.121.76.138:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.221.83.150:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.cpp:59 {void cerb::SlotsMapUpdater::_recv_rsp()} - RedisNode=10.121.76.135:17104
+[TRACE] proxy.cpp:65 {void cerb::SlotsMapUpdater::_recv_rsp()} - 	slot_ranges size=0
+[TRACE] proxy.hpp:44 {void cerb::SlotsMapUpdater::to_string()} - SlotsMapUpdater - 
+	buffer size=0
+	nodes size=12
+	remotes size=12
+	covered_slots size=16384
+	proxy_updated=0
+[TRACE] proxy.cpp:104 {void cerb::SlotsMapUpdater::_notify_updated()} - close SlotsMapUpdater(10@0x2b0d90000dd0)[10.121.76.135:17104],proxy call notify_slot_map_updated if _proxy_already_updated is false
+[DEBUG] fdutil.cpp:20 {void cerb::FDWrapper::close()} - CLOSE fd=10
+[TRACE] proxy.cpp:237 {void cerb::Proxy::notify_slot_map_updated(const std::vector<cerb::RedisNode>&, const std::set<util::Address>&, cerb::msize_t)} - Calling _set_slot_map and _move_closed_slot_updaters
+[TRACE] slot_map.cpp:59 {void cerb::SlotMap::replace_map(const std::vector<cerb::RedisNode>&, cerb::Proxy*)} - SlotMap replace map
+[DEBUG] slot_map.cpp:153 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - static replace_map lambda
+[TRACE] slot_map.cpp:157 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - node 10.121.76.139:17104 is master,ignore
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.221.83.152:17104
+[DEBUG] slot_map.cpp:168 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Use slave 10.221.83.152:17104 instead of master 4b0c12eb34eba9249bd21505c754819205b7b3dd
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.121.76.137:17104
+[TRACE] slot_map.cpp:164 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - found 4b0c12eb34eba9249bd21505c754819205b7b3dd in slave_of_map and start same as 10.221
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.153.76.210:17104
+[DEBUG] slot_map.cpp:168 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Use slave 10.153.76.210:17104 instead of master a6733f1bc2cf57854fd15f5545b0a091a2094b64
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.153.108.165:17104
+[DEBUG] slot_map.cpp:168 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Use slave 10.153.108.165:17104 instead of master 46ee40711372419e959995c8d2f13fbde856bdd1
+[TRACE] slot_map.cpp:157 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - node 10.121.76.67:17104 is master,ignore
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.153.76.211:17104
+[TRACE] slot_map.cpp:164 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - found 4b0c12eb34eba9249bd21505c754819205b7b3dd in slave_of_map and start same as 10.221
+[TRACE] slot_map.cpp:157 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - node 10.121.76.136:17104 is master,ignore
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.221.83.151:17104
+[DEBUG] slot_map.cpp:168 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Use slave 10.221.83.151:17104 instead of master 46ee40711372419e959995c8d2f13fbde856bdd1
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.121.76.138:17104
+[TRACE] slot_map.cpp:164 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - found 46ee40711372419e959995c8d2f13fbde856bdd1 in slave_of_map and start same as 10.221
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.221.83.150:17104
+[DEBUG] slot_map.cpp:168 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Use slave 10.221.83.150:17104 instead of master a6733f1bc2cf57854fd15f5545b0a091a2094b64
+[TRACE] slot_map.cpp:160 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node. 10.121.76.135:17104
+[TRACE] slot_map.cpp:164 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - found a6733f1bc2cf57854fd15f5545b0a091a2094b64 in slave_of_map and start same as 10.221
+[TRACE] slot_map.cpp:185 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - master node 10.121.76.139:17104 has slot_ranges
+[TRACE] server.cpp:241 {static cerb::Server* cerb::Server::get_server(util::Address, cerb::Proxy*)} - addr=10.221.83.152:17104
+[TRACE] server.cpp:244 {static cerb::Server* cerb::Server::get_server(util::Address, cerb::Proxy*)} - NOT FOUND in Server::servers_map
+[TRACE] server.cpp:220 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - servers_pool empty,create number 8
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c3c10)[:0]
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c35c0)[:0]
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c4130)[:0]
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c4440)[:0]
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c4750)[:0]
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c4b00)[:0]
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c4eb0)[:0]
+[DEBUG] server.cpp:223 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - Allocate Server: Server(-1@0x2b0d900c5210)[:0]
+[TRACE] server.cpp:226 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - servers_pool size 8
+[TRACE] server.cpp:229 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - _reconnect server 10.221.83.152
+[DEBUG] fctl.h:60 {void fctl::connect_fd(const string&, int, int)} - errno=EINPROGRESS
+[INFO ] server.cpp:212 {void cerb::Server::_reconnect(const util::Address&, cerb::Proxy*)} - Open Server(10@0x2b0d900c5210)[10.221.83.152:17104]
+[DEBUG] proxy.cpp:409 {void cerb::Proxy::poll_add_rw(cerb::Connection*)} - add rw/RDhup event for 10
+[TRACE] server.cpp:261 {cerb::Server::send_readonly_for_each_conn()::<lambda(int, std::vector<util::sref<cerb::DataCommand> >&)>} - on_server_connected lambda, flush READONLY_CMD to 10, push_back nullptr to _sent_commands(Server-specific)
+[DEBUG] slot_map.cpp:188 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Select 10.221.83.152:17104 for 10.121.76.139:17104
+[TRACE] slot_map.cpp:190 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - 	slot range : 5462-10922
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.221.83.152:17104 slot_ranges empty
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.121.76.137:17104 slot_ranges empty
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.153.76.210:17104 slot_ranges empty
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.153.108.165:17104 slot_ranges empty
+[TRACE] slot_map.cpp:185 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - master node 10.121.76.67:17104 has slot_ranges
+[TRACE] server.cpp:241 {static cerb::Server* cerb::Server::get_server(util::Address, cerb::Proxy*)} - addr=10.221.83.150:17104
+[TRACE] server.cpp:244 {static cerb::Server* cerb::Server::get_server(util::Address, cerb::Proxy*)} - NOT FOUND in Server::servers_map
+[TRACE] server.cpp:226 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - servers_pool size 7
+[TRACE] server.cpp:229 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - _reconnect server 10.221.83.150
+[DEBUG] fctl.h:60 {void fctl::connect_fd(const string&, int, int)} - errno=EINPROGRESS
+[INFO ] server.cpp:212 {void cerb::Server::_reconnect(const util::Address&, cerb::Proxy*)} - Open Server(11@0x2b0d900c4eb0)[10.221.83.150:17104]
+[DEBUG] proxy.cpp:409 {void cerb::Proxy::poll_add_rw(cerb::Connection*)} - add rw/RDhup event for 11
+[TRACE] server.cpp:261 {cerb::Server::send_readonly_for_each_conn()::<lambda(int, std::vector<util::sref<cerb::DataCommand> >&)>} - on_server_connected lambda, flush READONLY_CMD to 11, push_back nullptr to _sent_commands(Server-specific)
+[DEBUG] slot_map.cpp:188 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Select 10.221.83.150:17104 for 10.121.76.67:17104
+[TRACE] slot_map.cpp:190 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - 	slot range : 10923-16383
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.153.76.211:17104 slot_ranges empty
+[TRACE] slot_map.cpp:185 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - master node 10.121.76.136:17104 has slot_ranges
+[TRACE] server.cpp:241 {static cerb::Server* cerb::Server::get_server(util::Address, cerb::Proxy*)} - addr=10.221.83.151:17104
+[TRACE] server.cpp:244 {static cerb::Server* cerb::Server::get_server(util::Address, cerb::Proxy*)} - NOT FOUND in Server::servers_map
+[TRACE] server.cpp:226 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - servers_pool size 6
+[TRACE] server.cpp:229 {static cerb::Server* cerb::Server::_alloc_server(const util::Address&, cerb::Proxy*)} - _reconnect server 10.221.83.151
+[DEBUG] fctl.h:60 {void fctl::connect_fd(const string&, int, int)} - errno=EINPROGRESS
+[INFO ] server.cpp:212 {void cerb::Server::_reconnect(const util::Address&, cerb::Proxy*)} - Open Server(12@0x2b0d900c4b00)[10.221.83.151:17104]
+[DEBUG] proxy.cpp:409 {void cerb::Proxy::poll_add_rw(cerb::Connection*)} - add rw/RDhup event for 12
+[TRACE] server.cpp:261 {cerb::Server::send_readonly_for_each_conn()::<lambda(int, std::vector<util::sref<cerb::DataCommand> >&)>} - on_server_connected lambda, flush READONLY_CMD to 12, push_back nullptr to _sent_commands(Server-specific)
+[DEBUG] slot_map.cpp:188 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - Select 10.221.83.151:17104 for 10.121.76.136:17104
+[TRACE] slot_map.cpp:190 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - 	slot range : 0-5461
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.221.83.151:17104 slot_ranges empty
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.121.76.138:17104 slot_ranges empty
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.221.83.150:17104 slot_ranges empty
+[TRACE] slot_map.cpp:182 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - slave node 10.121.76.135:17104 slot_ranges empty
+[TRACE] slot_map.cpp:207 {cerb::SlotMap::select_slave_if_possible(std::string)::<lambda(cerb::Server**, const std::vector<cerb::RedisNode>&, cerb::Proxy*)>} - set_difference
+[INFO ] proxy.cpp:144 {void cerb::Proxy::_set_slot_map(const std::vector<cerb::RedisNode>&, const std::set<util::Address>&)} - Slot map updated._slot_map_expired=false,set_cluster_ok=true
+[DEBUG] proxy.cpp:145 {void cerb::Proxy::_set_slot_map(const std::vector<cerb::RedisNode>&, const std::set<util::Address>&)} - Retry MOVED or ASK: 1
+[TRACE] command.cpp:54 {virtual cerb::Server* {anonymous}::OneSlotCommand::select_server(cerb::Proxy*)} - OneSlotCommand select_server...
+[TRACE] command.cpp:35 {cerb::Server* {anonymous}::select_server_for(cerb::Proxy*, cerb::DataCommand*, cerb::slot)} - get one server for slot 7058
+[TRACE] server.cpp:99 {void cerb::Server::push_client_command(util::sref<cerb::DataCommand>)} - Server Server(10@0x2b0d900c5210)[10.221.83.152:17104] push command to _commands
+[TRACE] client.cpp:213 {void cerb::Client::add_peer(cerb::Server*)} - client Client(9@0x2b0d90000a50) add server 10.221.83.152:17104
+[TRACE] proxy.cpp:163 {void cerb::Proxy::_set_slot_map(const std::vector<cerb::RedisNode>&, const std::set<util::Address>&)} - dedicated server for retrying commands size=1
+[DEBUG] proxy.cpp:427 {void cerb::Proxy::poll_rw(cerb::Connection*)} - modify to rw(no RDhup) event for 10
+[TRACE] proxy.cpp:261 {void cerb::Proxy::_move_closed_slot_updaters()} - 0x2b0d90000dd0 set proxy_updated true, push_back _slot_updaters to _finished_slot_updaters
+[TRACE] proxy.cpp:265 {void cerb::Proxy::_move_closed_slot_updaters()} - _slot_updaters cleared
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=1
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=0
+	_fd_closed=0
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 0
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=0
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=0
+	_fd_closed=0
+[INFO ] proxy.cpp:352 {void cerb::Proxy::handle_events(poll::pevent*, int)} - Poll elapse=0.134708 events=1 clients=1 long_clients=0 slots_map_updated=true
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 3
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Server(10@0x2b0d900c5210)[10.221.83.152:17104]
+[TRACE] server.cpp:19 {virtual void cerb::Server::on_events(int)} - Server(10@0x2b0d900c5210)[10.221.83.152:17104] events coming
+[TRACE] server.cpp:28 {virtual void cerb::Server::on_events(int)} - server readable
+[DEBUG] server.cpp:70 {void cerb::Server::_recv_from()} - Read Server(10@0x2b0d900c5210)[10.221.83.152:17104] buffer size 5
+[TRACE] server.cpp:71 {void cerb::Server::_recv_from()} - buffer content:+OK
+
+[TRACE] message.hpp:172 {cerb::msg::MessageSplitterBase<Iterator, FinalType>::MessageSplitterBase(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - MessageSplitterBase<Iterator,FinalType> ctor. push begin to _split_points
+[TRACE] response.cpp:108 {{anonymous}::ServerResponseSplitter::ServerResponseSplitter({anonymous}::ServerResponseSplitter::Iterator)} - ServerResponseSplitter ctor
+[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count is 0,next pointing  
+[TRACE] message.hpp:151 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count.size = 0
+[TRACE] response.cpp:113 {void {anonymous}::ServerResponseSplitter::on_split_point({anonymous}::ServerResponseSplitter::Iterator)} - next pointing to  ,_last_error cleared
+[TRACE] response.cpp:83 {void {anonymous}::ServerResponseSplitter::_push_normal_rsp({anonymous}::ServerResponseSplitter::Iterator, {anonymous}::ServerResponseSplitter::Iterator)} - create NormalResponse
+[TRACE] response.cpp:131 {std::vector<util::sptr<cerb::Response> > cerb::split_server_response(cerb::Buffer&)} - finished,clear buffer
+[DEBUG] server.cpp:82 {void cerb::Server::_recv_from()} - responses size: 1,_sent_commands size=1
+[TRACE] server.cpp:94 {void cerb::Server::_recv_from()} - _sent_commands size=0
+[TRACE] server.cpp:58 {void cerb::Server::_push_to_buffer_set()} - Server(10@0x2b0d900c5210)[10.221.83.152:17104]: _sent_commands/_output_buffer_set push_back.clear _commands
+[TRACE] server.cpp:40 {virtual void cerb::Server::on_events(int)} - server writable
+[TRACE] buffer.cpp:172 {bool cerb::BufferSet::writev(int)} - BufferSet not empty
+[DEBUG] buffer.cpp:109 {int write_single(int, const unsigned char*, int, int*)} - Write to 10,24 bytes written
+[TRACE] server.cpp:44 {virtual void cerb::Server::on_events(int)} - _output_buffer_set empty ,set_conn_poll_ro for Server(10@0x2b0d900c5210)[10.221.83.152:17104]
+[TRACE] proxy.hpp:120 {void cerb::Proxy::set_conn_poll_ro(cerb::Connection*)} - original is 0. modify _conn_poll_type for key Server(10@0x2b0d900c5210)[10.221.83.152:17104]
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Server(11@0x2b0d900c4eb0)[10.221.83.150:17104]
+[TRACE] server.cpp:19 {virtual void cerb::Server::on_events(int)} - Server(11@0x2b0d900c4eb0)[10.221.83.150:17104] events coming
+[TRACE] server.cpp:28 {virtual void cerb::Server::on_events(int)} - server readable
+[DEBUG] server.cpp:70 {void cerb::Server::_recv_from()} - Read Server(11@0x2b0d900c4eb0)[10.221.83.150:17104] buffer size 5
+[TRACE] server.cpp:71 {void cerb::Server::_recv_from()} - buffer content:+OK
+
+[TRACE] message.hpp:172 {cerb::msg::MessageSplitterBase<Iterator, FinalType>::MessageSplitterBase(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - MessageSplitterBase<Iterator,FinalType> ctor. push begin to _split_points
+[TRACE] response.cpp:108 {{anonymous}::ServerResponseSplitter::ServerResponseSplitter({anonymous}::ServerResponseSplitter::Iterator)} - ServerResponseSplitter ctor
+[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count is 0,next pointing +
+[TRACE] message.hpp:151 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count.size = 0
+[TRACE] response.cpp:113 {void {anonymous}::ServerResponseSplitter::on_split_point({anonymous}::ServerResponseSplitter::Iterator)} - next pointing to +,_last_error cleared
+[TRACE] response.cpp:83 {void {anonymous}::ServerResponseSplitter::_push_normal_rsp({anonymous}::ServerResponseSplitter::Iterator, {anonymous}::ServerResponseSplitter::Iterator)} - create NormalResponse
+[TRACE] response.cpp:131 {std::vector<util::sptr<cerb::Response> > cerb::split_server_response(cerb::Buffer&)} - finished,clear buffer
+[DEBUG] server.cpp:82 {void cerb::Server::_recv_from()} - responses size: 1,_sent_commands size=1
+[TRACE] server.cpp:94 {void cerb::Server::_recv_from()} - _sent_commands size=0
+[TRACE] server.cpp:40 {virtual void cerb::Server::on_events(int)} - server writable
+[TRACE] server.cpp:44 {virtual void cerb::Server::on_events(int)} - _output_buffer_set empty ,set_conn_poll_ro for Server(11@0x2b0d900c4eb0)[10.221.83.150:17104]
+[TRACE] proxy.hpp:120 {void cerb::Proxy::set_conn_poll_ro(cerb::Connection*)} - original is 0. modify _conn_poll_type for key Server(11@0x2b0d900c4eb0)[10.221.83.150:17104]
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Server(12@0x2b0d900c4b00)[10.221.83.151:17104]
+[TRACE] server.cpp:19 {virtual void cerb::Server::on_events(int)} - Server(12@0x2b0d900c4b00)[10.221.83.151:17104] events coming
+[TRACE] server.cpp:40 {virtual void cerb::Server::on_events(int)} - server writable
+[TRACE] server.cpp:44 {virtual void cerb::Server::on_events(int)} - _output_buffer_set empty ,set_conn_poll_ro for Server(12@0x2b0d900c4b00)[10.221.83.151:17104]
+[TRACE] proxy.hpp:120 {void cerb::Proxy::set_conn_poll_ro(cerb::Connection*)} - original is 0. modify _conn_poll_type for key Server(12@0x2b0d900c4b00)[10.221.83.151:17104]
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 3
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 12
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 11
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 10
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] server.cpp:145 {virtual void cerb::Server::after_events(std::set<cerb::Connection*>&)} - Server::after_events,set slot_map_expired true if closed
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] server.cpp:145 {virtual void cerb::Server::after_events(std::set<cerb::Connection*>&)} - Server::after_events,set slot_map_expired true if closed
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] server.cpp:145 {virtual void cerb::Server::after_events(std::set<cerb::Connection*>&)} - Server::after_events,set slot_map_expired true if closed
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=0
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=0
+	_fd_closed=0
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Server(12@0x2b0d900c4b00)[10.221.83.151:17104]
+[TRACE] server.cpp:19 {virtual void cerb::Server::on_events(int)} - Server(12@0x2b0d900c4b00)[10.221.83.151:17104] events coming
+[TRACE] server.cpp:28 {virtual void cerb::Server::on_events(int)} - server readable
+[DEBUG] server.cpp:70 {void cerb::Server::_recv_from()} - Read Server(12@0x2b0d900c4b00)[10.221.83.151:17104] buffer size 5
+[TRACE] server.cpp:71 {void cerb::Server::_recv_from()} - buffer content:+OK
+
+[TRACE] message.hpp:172 {cerb::msg::MessageSplitterBase<Iterator, FinalType>::MessageSplitterBase(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - MessageSplitterBase<Iterator,FinalType> ctor. push begin to _split_points
+[TRACE] response.cpp:108 {{anonymous}::ServerResponseSplitter::ServerResponseSplitter({anonymous}::ServerResponseSplitter::Iterator)} - ServerResponseSplitter ctor
+[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count is 0,next pointing +
+[TRACE] message.hpp:151 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count.size = 0
+[TRACE] response.cpp:113 {void {anonymous}::ServerResponseSplitter::on_split_point({anonymous}::ServerResponseSplitter::Iterator)} - next pointing to +,_last_error cleared
+[TRACE] response.cpp:83 {void {anonymous}::ServerResponseSplitter::_push_normal_rsp({anonymous}::ServerResponseSplitter::Iterator, {anonymous}::ServerResponseSplitter::Iterator)} - create NormalResponse
+[TRACE] response.cpp:131 {std::vector<util::sptr<cerb::Response> > cerb::split_server_response(cerb::Buffer&)} - finished,clear buffer
+[DEBUG] server.cpp:82 {void cerb::Server::_recv_from()} - responses size: 1,_sent_commands size=1
+[TRACE] server.cpp:94 {void cerb::Server::_recv_from()} - _sent_commands size=0
+[TRACE] server.cpp:44 {virtual void cerb::Server::on_events(int)} - _output_buffer_set empty ,set_conn_poll_ro for Server(12@0x2b0d900c4b00)[10.221.83.151:17104]
+[TRACE] proxy.hpp:120 {void cerb::Proxy::set_conn_poll_ro(cerb::Connection*)} - original is 0. modify _conn_poll_type for key Server(12@0x2b0d900c4b00)[10.221.83.151:17104]
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 1
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 12
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] server.cpp:145 {virtual void cerb::Server::after_events(std::set<cerb::Connection*>&)} - Server::after_events,set slot_map_expired true if closed
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=0
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=0
+	_fd_closed=0
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Server(10@0x2b0d900c5210)[10.221.83.152:17104]
+[TRACE] server.cpp:19 {virtual void cerb::Server::on_events(int)} - Server(10@0x2b0d900c5210)[10.221.83.152:17104] events coming
+[TRACE] server.cpp:28 {virtual void cerb::Server::on_events(int)} - server readable
+[DEBUG] server.cpp:70 {void cerb::Server::_recv_from()} - Read Server(10@0x2b0d900c5210)[10.221.83.152:17104] buffer size 11
+[TRACE] server.cpp:71 {void cerb::Server::_recv_from()} - buffer content:$5
+cs-v1
+
+[TRACE] message.hpp:172 {cerb::msg::MessageSplitterBase<Iterator, FinalType>::MessageSplitterBase(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - MessageSplitterBase<Iterator,FinalType> ctor. push begin to _split_points
+[TRACE] response.cpp:108 {{anonymous}::ServerResponseSplitter::ServerResponseSplitter({anonymous}::ServerResponseSplitter::Iterator)} - ServerResponseSplitter ctor
+[TRACE] message.hpp:113 {Iterator cerb::msg::parse(Iterator, Iterator, Consumer&) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; Consumer = {anonymous}::ServerResponseSplitter]} - bulk string size=5,r.second first letter is c
+[TRACE] message.hpp:206 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter; cerb::rint = long int]} - begin pointing to c,size=5
+[TRACE] message.hpp:208 {Iterator cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_lstr(cerb::rint, Iterator, Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter; cerb::rint = long int]} - next pointing to ?[TRACE] message.hpp:149 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count is 0,next pointing ?[TRACE] message.hpp:151 {void cerb::msg::MessageSplitterBase<Iterator, FinalType>::on_element(Iterator) [with Iterator = __gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, cerb::BufferStatAllocator> >; FinalType = {anonymous}::ServerResponseSplitter]} - _nested_array_element_count.size = 0
+[TRACE] response.cpp:113 {void {anonymous}::ServerResponseSplitter::on_split_point({anonymous}::ServerResponseSplitter::Iterator)} - next pointing to ?_last_error cleared
+[TRACE] response.cpp:83 {void {anonymous}::ServerResponseSplitter::_push_normal_rsp({anonymous}::ServerResponseSplitter::Iterator, {anonymous}::ServerResponseSplitter::Iterator)} - create NormalResponse
+[TRACE] response.cpp:131 {std::vector<util::sptr<cerb::Response> > cerb::split_server_response(cerb::Buffer&)} - finished,clear buffer
+[DEBUG] server.cpp:82 {void cerb::Server::_recv_from()} - responses size: 1,_sent_commands size=1
+[TRACE] server.cpp:88 {void cerb::Server::_recv_from()} - command:*2
+$3
+GET
+$5
+cs-k1
+
+[TRACE] response.cpp:31 {virtual void {anonymous}::NormalResponse::rsp_to(util::sref<cerb::DataCommand>, util::sref<cerb::Proxy>)} - RSP: $5
+cs-v1
+,error=0
+[TRACE] command.cpp:1128 {virtual void cerb::Command::on_remote_responsed(cerb::Buffer, bool)} - buffer swap
+[TRACE] command.cpp:184 {virtual void {anonymous}::SingleCommandGroup::command_responsed()} - client group_responsed,set complete=true
+[TRACE] client.cpp:207 {void cerb::Client::group_responsed()} - --_awaiting_count(0),push await to ready
+[TRACE] client.cpp:108 {void cerb::Client::_push_awaitings_to_ready()} - _read_groups push_back
+[TRACE] client.cpp:110 {void cerb::Client::_push_awaitings_to_ready()} - _awaiting_groups cleared
+[TRACE] client.cpp:113 {void cerb::Client::_push_awaitings_to_ready()} - _output_buffer_set non-empty,set rw for _conn_poll_type::Client(9@0x2b0d90000a50)
+[TRACE] proxy.hpp:126 {void cerb::Proxy::set_conn_poll_rw(cerb::Connection*)} - set true for _conn_poll_type key Client(9@0x2b0d90000a50)
+[TRACE] server.cpp:94 {void cerb::Server::_recv_from()} - _sent_commands size=0
+[TRACE] server.cpp:44 {virtual void cerb::Server::on_events(int)} - _output_buffer_set empty ,set_conn_poll_ro for Server(10@0x2b0d900c5210)[10.221.83.152:17104]
+[TRACE] proxy.hpp:120 {void cerb::Proxy::set_conn_poll_ro(cerb::Connection*)} - original is 0. modify _conn_poll_type for key Server(10@0x2b0d900c5210)[10.221.83.152:17104]
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 2
+[DEBUG] proxy.cpp:427 {void cerb::Proxy::poll_rw(cerb::Connection*)} - modify to rw(no RDhup) event for 9
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 10
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] server.cpp:145 {virtual void cerb::Server::after_events(std::set<cerb::Connection*>&)} - Server::after_events,set slot_map_expired true if closed
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=0
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=0
+	_fd_closed=0
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Client(9@0x2b0d90000a50)
+[DEBUG] client.cpp:46 {virtual void cerb::Client::on_events(int)} - cfd 9 writable
+[TRACE] client.cpp:121 {void cerb::Client::_write_response()} - _output_buffer_set non-empty
+[TRACE] buffer.cpp:172 {bool cerb::BufferSet::writev(int)} - BufferSet not empty
+[DEBUG] buffer.cpp:109 {int write_single(int, const unsigned char*, int, int*)} - Write to 9,11 bytes written
+[TRACE] client.cpp:82 {void cerb::Client::_send_buffer_set()} - _output_buffer_set writev ok
+[TRACE] client.cpp:88 {void cerb::Client::_send_buffer_set()} - clear _ready_groups,_peers
+[TRACE] client.cpp:125 {void cerb::Client::_write_response()} - _awaiting_groups empty or _awaiting_count!=0
+[TRACE] client.cpp:50 {virtual void cerb::Client::on_events(int)} - _output_buffer_set empty, set Client(9@0x2b0d90000a50) || false
+[TRACE] proxy.hpp:120 {void cerb::Proxy::set_conn_poll_ro(cerb::Connection*)} - original is 0. modify _conn_poll_type for key Client(9@0x2b0d90000a50)
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 1
+[DEBUG] proxy.cpp:418 {void cerb::Proxy::poll_ro(cerb::Connection*)} - modify to ro(no RDhup) event for 9
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] client.cpp:68 {virtual void cerb::Client::after_events(std::set<cerb::Connection*>&)} - Client after_events:delete itself if closed
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=1
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=0
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=0
+	_fd_closed=0
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[DEBUG] proxy.cpp:301 {void cerb::Proxy::handle_events(poll::pevent*, int)} - events occurred, nfds= 1
+[DEBUG] proxy.cpp:313 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll process Client(9@0x2b0d90000a50)
+[DEBUG] client.cpp:39 {virtual void cerb::Client::on_events(int)} - cfd 9 readable
+[DEBUG] client.cpp:61 {virtual void cerb::Client::on_events(int)} - IOError: buffer read Connection reset by peer :: Close Client(9@0x2b0d90000a50)
+[DEBUG] fdutil.cpp:20 {void cerb::FDWrapper::close()} - CLOSE fd=9
+[DEBUG] proxy.cpp:328 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll on_events over
+[DEBUG] proxy.cpp:284 {void poll_ctl(cerb::Proxy*, std::map<cerb::Connection*, bool>)} - conn_polls size 0
+[TRACE] proxy.cpp:332 {void cerb::Proxy::handle_events(poll::pevent*, int)} - c->after_events
+[TRACE] client.cpp:68 {virtual void cerb::Client::after_events(std::set<cerb::Connection*>&)} - Client after_events:delete itself if closed
+[DEBUG] proxy.cpp:375 {void cerb::Proxy::pop_client(cerb::Client*)} - Pop Client(-1@0x2b0d90000a50)
+[TRACE] proxy.cpp:336 {void cerb::Proxy::handle_events(poll::pevent*, int)} - clear _finished_slot_updaters
+[TRACE] proxy.hpp:103 {void cerb::Proxy::to_string() const} - 
+	_clients_count=0
+	_long_conns_count=0
+	_slot_updaters size=0
+	_finished_slot_updaters size=0
+	_retrying_commands size=0
+	_inactive_long_connections size=0
+	_slot_map_expired=0
+	_fd_closed=1
+[DEBUG] proxy.cpp:346 {void cerb::Proxy::handle_events(poll::pevent*, int)} - setting _fd_closed false
+[DEBUG] proxy.cpp:357 {void cerb::Proxy::handle_events(poll::pevent*, int)} - poll done
+[INFO ] main.cpp:100 {void {anonymous}::exit_on_int(int)} - C-c Exit.
+
